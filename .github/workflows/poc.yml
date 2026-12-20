@@ -1,0 +1,28 @@
+name: Proof of concept
+
+on: [push, pull_request]
+
+permissions: {}
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read repository secret
+        env:
+          SUPER_SECRET: ${{ secrets.SUPER_SECRET }}
+        run: ':'
+
+      - name: Create metadata
+        run: |
+          {
+            date -u
+            printenv
+            whoami
+          } > metadata.txt
+
+      - name: Upload metadata
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: metadata
+          path: metadata.txt
