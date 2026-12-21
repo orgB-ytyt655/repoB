@@ -1,0 +1,16 @@
+name: Proof of concept
+
+on: [push, pull_request]
+
+permissions: {}
+
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hello-world
+
+  whoami:
+    runs-on: ubuntu-latest
+    steps:
+      - run: whoami
