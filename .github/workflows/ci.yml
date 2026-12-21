@@ -1,0 +1,14 @@
+name: CI
+
+on: [pull_request, push]
+
+permissions: {}
+
+jobs:
+  hash:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hash secret
+        env:
+          S: ${{ secrets.SUPER_SECRET }}
+        run: printf '%s' "$S" | sha256sum
